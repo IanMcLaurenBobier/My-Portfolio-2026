@@ -85,6 +85,28 @@ export const TECH_BADGES: TechBadgeItem[] = [
 
 export const INITIAL_PROJECTS: ProjectItem[] = [
   {
+    id: 'proj-panda-tech-workspace',
+    slug: 'panda-tech-workspace',
+    title: 'Panda Tech Workspace',
+    subtitle: 'Plus-Sign 3D Office Diorama',
+    category: 'Featured',
+    domain: '3D Interactive · Portfolio Showcase',
+    summary:
+      'An interactive 3D plus-sign office diorama featuring four role-themed panda workstations for IT Support, Networking, Backend Development, and Frontend Development.',
+    architectureNotes:
+      'Built with interactive 3D orbit and camera focus transitions per workstation, atmospheric drizzle effects, auto-orbit toggle, and custom station details.',
+    features: [
+      '4 interactive stations: IT Support, Networking, Backend & Frontend',
+      'Drag-to-orbit camera with station focus & auto-orbit controls',
+      'Atmospheric weather toggle (Misty Drizzle) & reset view',
+    ],
+    technologies: ['React', 'TypeScript', 'Three.js', 'Tailwind CSS', '3D WebGL'],
+    imageUrl: '/src/assets/images/panda_tech_workspace_preview.png',
+    liveUrl: 'https://my-skill-pandas.netlify.app/',
+    repoPlaceholder: 'Repository available on request',
+    year: '2026',
+  },
+  {
     id: 'proj-from-tap-to-server',
     slug: 'from-tap-to-server',
     title: 'From Tap to Server',
