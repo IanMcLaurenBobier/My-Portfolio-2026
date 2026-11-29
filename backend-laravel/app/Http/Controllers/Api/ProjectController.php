@@ -13,7 +13,10 @@ class ProjectController extends Controller
 {
     public function index(Request $request): JsonResponse
     {
-        $query = Project::query()->orderBy('sort_order')->orderByDesc('created_at');
+        $query = Project::query()
+            ->orderBy('sort_order')
+            ->orderByDesc('created_at')
+            ->orderByDesc('id');
 
         if ($request->filled('category')) {
             $query->where('category', $request->string('category')->toString());
@@ -42,10 +45,12 @@ class ProjectController extends Controller
     {
         $validated = $request->validated();
         $slug = Str::slug($validated['title']) . '-' . Str::random(4);
+        $minOrder = Project::min('sort_order');
 
         $project = Project::create([
             ...$validated,
             'slug' => $slug,
+            'sort_order' => $validated['sort_order'] ?? ($minOrder !== null ? ((int) $minOrder - 1) : 0),
         ]);
 
         return response()->json([

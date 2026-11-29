@@ -73,7 +73,7 @@ export function ProjectsSection({
       </div>
 
       {showFeatured && (
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+        <div className={`grid grid-cols-1 gap-5 ${featuredProjects.length === 4 ? 'lg:grid-cols-2' : 'lg:grid-cols-3'}`}>
           {featuredProjects.map((project) => (
             <article
               key={project.id}
@@ -126,16 +126,16 @@ export function ProjectsSection({
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-3 border-t border-white/8 px-5 py-3.5 bg-[#101015]">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-white/8 px-5 py-3.5 bg-[#101015]">
                 <button
                   type="button"
                   onClick={() => {
                     playClickSound(soundEnabled);
                     onSelectProject(project);
                   }}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-200 whitespace-nowrap transition-colors hover:text-[var(--accent-bright)]"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-200 whitespace-nowrap shrink-0 transition-colors hover:text-[var(--accent-bright)]"
                 >
-                  <span>Case Study &amp; Architecture</span>
+                  <span>Case Study</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </button>
 
@@ -144,11 +144,14 @@ export function ProjectsSection({
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => playClickSound(soundEnabled)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-muted)] px-3 py-1.5 text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-colors hover:bg-[var(--accent)]"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      playClickSound(soundEnabled);
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--accent-bright)] bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-white whitespace-nowrap shrink-0 shadow-sm transition-all hover:brightness-110"
                   >
                     <span>Live Demo</span>
-                    <ExternalLink className="h-3 w-3" />
+                    <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 ) : (
                   <span className="text-[11px] font-mono text-zinc-500">Prototype</span>
@@ -193,7 +196,7 @@ export function ProjectsSection({
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between gap-2 pt-3 border-t border-white/8">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/8">
                   <div className="flex flex-wrap gap-1.5">
                     {project.technologies.slice(0, 3).map((tech) => (
                       <span
@@ -204,7 +207,23 @@ export function ProjectsSection({
                       </span>
                     ))}
                   </div>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-500 group-hover:text-[var(--accent-bright)] transition-colors" />
+                  {project.liveUrl ? (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        playClickSound(soundEnabled);
+                      }}
+                      className="inline-flex items-center gap-1 rounded-md border border-[var(--accent-bright)] bg-[var(--accent)] px-2.5 py-1 text-[11px] font-semibold text-white whitespace-nowrap shrink-0 transition-all hover:brightness-110"
+                    >
+                      <span>Live Demo</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  ) : (
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-500 group-hover:text-[var(--accent-bright)] transition-colors" />
+                  )}
                 </div>
               </article>
             ))}

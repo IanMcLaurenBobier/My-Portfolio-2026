@@ -55,10 +55,48 @@ export default function App() {
   const fetchProjects = useCallback(async () => {
     try {
       const res = await fetch(apiUrl('/api/projects'));
-      if (res.ok) {
+      const contentType = res.headers.get('content-type') || '';
+      if (res.ok && contentType.includes('application/json')) {
         const json = await res.json();
         if (Array.isArray(json.data) && json.data.length > 0) {
-          setProjects(json.data);
+          const normalized: ProjectItem[] = json.data.map((raw: Record<string, unknown>) => {
+            const id = String(raw.id ?? '');
+            const slug = String(raw.slug ?? '');
+            const seed = INITIAL_PROJECTS.find((p) => p.id === id || p.slug === slug);
+            const liveUrlRaw = raw.liveUrl ?? raw.live_url;
+            const repoUrlRaw = raw.repoUrl ?? raw.repo_url;
+            const imageUrlRaw = raw.imageUrl ?? raw.image_url;
+            const archRaw = raw.architectureNotes ?? raw.architecture_notes;
+            const placeholderRaw = raw.repoPlaceholder ?? raw.repo_placeholder;
+
+            return {
+              ...(seed || {}),
+              ...(raw as Partial<ProjectItem>),
+              id: id || seed?.id || `proj-${Date.now()}`,
+              slug: slug || seed?.slug || id,
+              liveUrl:
+                typeof liveUrlRaw === 'string' && liveUrlRaw.trim()
+                  ? liveUrlRaw.trim()
+                  : seed?.liveUrl,
+              repoUrl:
+                typeof repoUrlRaw === 'string' && repoUrlRaw.trim()
+                  ? repoUrlRaw.trim()
+                  : seed?.repoUrl,
+              imageUrl:
+                typeof imageUrlRaw === 'string' && imageUrlRaw.trim()
+                  ? imageUrlRaw.trim()
+                  : seed?.imageUrl,
+              architectureNotes:
+                typeof archRaw === 'string' && archRaw.trim()
+                  ? archRaw
+                  : seed?.architectureNotes || '',
+              repoPlaceholder:
+                typeof placeholderRaw === 'string' && placeholderRaw.trim()
+                  ? placeholderRaw
+                  : seed?.repoPlaceholder,
+            } as ProjectItem;
+          });
+          setProjects(normalized);
         }
       }
     } catch {

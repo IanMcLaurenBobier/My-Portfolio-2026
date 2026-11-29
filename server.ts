@@ -26,8 +26,23 @@ function loadStore(): StoreState {
     if (fs.existsSync(STORE_FILE)) {
       const raw = fs.readFileSync(STORE_FILE, 'utf-8');
       const parsed = JSON.parse(raw) as Partial<StoreState>;
+      const projects =
+        Array.isArray(parsed.projects) && parsed.projects.length > 0
+          ? parsed.projects.map((proj) => {
+              const seed = INITIAL_PROJECTS.find((p) => p.id === proj.id || p.slug === proj.slug);
+              if (!seed) return proj;
+              return {
+                ...seed,
+                ...proj,
+                liveUrl: proj.liveUrl || seed.liveUrl,
+                imageUrl: seed.imageUrl || proj.imageUrl,
+                architectureNotes: proj.architectureNotes || seed.architectureNotes,
+                features: Array.isArray(proj.features) && proj.features.length > 0 ? proj.features : seed.features,
+              };
+            })
+          : [...INITIAL_PROJECTS];
       return {
-        projects: Array.isArray(parsed.projects) && parsed.projects.length > 0 ? parsed.projects : [...INITIAL_PROJECTS],
+        projects,
         messages: Array.isArray(parsed.messages) ? parsed.messages : [],
       };
     }
@@ -229,7 +244,7 @@ async function createServer() {
       year: String(new Date().getFullYear()),
     };
 
-    store.projects.push(newProject);
+    store.projects.unshift(newProject);
     saveStore(store);
 
     res.status(201).json({

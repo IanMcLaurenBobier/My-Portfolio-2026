@@ -85,6 +85,28 @@ export const TECH_BADGES: TechBadgeItem[] = [
 
 export const INITIAL_PROJECTS: ProjectItem[] = [
   {
+    id: 'proj-from-tap-to-server',
+    slug: 'from-tap-to-server',
+    title: 'From Tap to Server',
+    subtitle: 'Interactive Network Packet Trace Visualizer',
+    category: 'Featured',
+    domain: 'Networking · Interactive Web',
+    summary:
+      'An interactive 8-stage visual guide tracing how a mobile tap travels through Wi-Fi or cellular access networks, local edge nodes, and internet routing to reach a server.',
+    architectureNotes:
+      'Client-side interactive step-by-step packet trace featuring live Wi-Fi vs. cellular path toggling, animated SVG topology diagrams, and switchable accent themes.',
+    features: [
+      '8-step interactive packet journey (01–08)',
+      'Wi-Fi (IEEE 802.11) vs. Cellular (4G/5G) path toggle',
+      'Animated SVG topology & trace progress bar',
+    ],
+    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'SVG Animation', 'Networking'],
+    imageUrl: '/src/assets/images/from_tap_to_server_preview.png',
+    liveUrl: 'https://fromtap2server.netlify.app/',
+    repoPlaceholder: 'Repository available on request',
+    year: '2026',
+  },
+  {
     id: 'proj-dpmis-lite',
     slug: 'dpmis-lite',
     title: 'DPMIS Lite',
