@@ -6,6 +6,7 @@ import { BentoHomepage, type OverlaySection } from './components/BentoHomepage';
 import { ContactSection } from './components/ContactSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { NetworkTopologySection } from './components/NetworkTopologySection';
+import { PixelEntrance } from './components/PixelEntrance';
 import { PlaygroundSection } from './components/PlaygroundSection';
 import { ProjectModal } from './components/ProjectModal';
 import { ProjectsSection } from './components/ProjectsSection';
@@ -32,6 +33,7 @@ export default function App() {
     if (typeof window !== 'undefined') {
       const saved = window.localStorage.getItem('mac_portfolio_accent') as AccentTheme | null;
       if (saved && ['red', 'blue', 'purple', 'green', 'orange'].includes(saved)) {
+        document.documentElement.setAttribute('data-accent', saved);
         return saved;
       }
     }
@@ -121,7 +123,7 @@ export default function App() {
     document.documentElement.setAttribute('data-contrast', highContrast ? 'high' : 'standard');
   }, [highContrast]);
 
-  // Fast staggered card entrance on initial load
+  // Fast staggered card entrance synchronized with pixel entrance reveal
   useEffect(() => {
     if (reducedMotion || !containerRef.current) return;
 
@@ -130,7 +132,8 @@ export default function App() {
         y: 12,
         opacity: 0,
         duration: 0.45,
-        stagger: 0.04,
+        delay: 0.25,
+        stagger: 0.035,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
       });
@@ -148,6 +151,8 @@ export default function App() {
       ref={containerRef}
       className="bg-canvas-grid min-h-screen lg:h-screen lg:overflow-hidden text-[var(--text-primary)]"
     >
+      <PixelEntrance reducedMotion={reducedMotion} />
+
       <BentoHomepage
         accent={accent}
         onChangeAccent={setAccent}
